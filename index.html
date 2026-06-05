@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at left bottom, #4f8ccf, #050b1a 60%);
+            perspective: 1100px;
+        }
+
+        .box1 {
+
+            transform: translate(370px, 525px);
+        }
+
+        .box2 {
+            transition: transform 5s;
+            /*!!!!*/
+            transform: translate(-400px, -300px);
+        }
+
+        .box3 {
+            transition: transform 5s;
+            transform: translate(230px, -296px);
+        }
+
+        .box4 {
+            transition: transform 5s;
+            transform: translate(-459.5px, 270px);
+        }
+
+        .box5 {
+            transition: transform 5s;
+            transform: translate(70px, 105px);
+        }
+
+
+        .box6 {
+            transition: transform 5s;
+            transform: translate(80px, -380px);
+        }
+
+        .box7 {
+            transition: transform 5s;
+            transform: translate(401px, 80px);
+        }
+
+        .box8 {
+            transition: transform 5s;
+            transform: translate(60px, -50px);
+        }
+
+
+        .scene {
+            transform-style: preserve-3d;
+
+            transform: rotateX(-25deg) rotateY(50deg);
+            position: absolute;
+
+        }
+
+        .cube {
+            position: relative;
+            width: 90px;
+            height: 90px;
+            transform-style: preserve-3d;
+            transition: transform 2s ease;
+            transform-origin: center;
+        }
+
+        .face {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            box-sizing: border-box;
+
+            background: linear-gradient(145deg, #4da3ff, #1b5aa3);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 40px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.8);
+
+            backface-visibility: hidden;
+        }
+
+        .portal {
+            position: absolute;
+            bottom: 50px;
+            width: 300px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #00e5ff, #001a22 70%);
+            box-shadow: 0 0 40px #00e5ff;
+
+            transform: translate(-420px, -350px) scaleY(1);
+            opacity: 1;
+
+            transition: all 1s ease;
+        }
+
+        @keyframes fallIntoPortal {
+            0% {
+                transform: translate(-470px, -325px) translateZ(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-470px, 200px) translateZ(-300px);
+                opacity: 0;
+            }
+        }
+
+        .portal {
+            transform: translate(-420px, -150px) scaleY(0);
+            opacity: 0;
+        }
+
+        .portal.active {
+            transform: translate(-420px, -150px) scaleY(1);
+            opacity: 1;
+        }
+
+        .all {
+            position: absolute;
+        }
+
+        .fall {
+            animation: fallIntoPortal 1.5s ease-in forwards;
+        }
+
+        .front {
+            transform: rotateY(0deg) translateZ(45px);
+        }
+
+        .back {
+            transform: rotateY(180deg) translateZ(45px);
+        }
+
+        .right {
+            transform: rotateY(90deg) translateZ(45px);
+        }
+
+        .left {
+            transform: rotateY(-90deg) translateZ(45px);
+        }
+
+        .top {
+            transform: rotateX(90deg) translateZ(45px);
+        }
+
+        .bottom {
+            transform: rotateX(-90deg) translateZ(45px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="all">
+        <div class="a1">
+        <div class="box1">
+            <div class="scene">
+                <div class="cube">
+                    <div class="face front"></div>
+                    <div class="face back"></div>
+                    <div class="face right"></div>
+                    <div class="face left"></div>
+                    <div class="face top"></div>
+                    <div class="face bottom"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="box2">
+            <div class="scene">
+                <div class="cube">
+                    <div class="face front"></div>
+                    <div class="face back"></div>
+                    <div class="face right"></div>
+                    <div class="face left"></div>
+                    <div class="face top"></div>
+                    <div class="face bottom"></div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="box3">
+            <div class="scene">
+                <div class="cube">
+                    <div class="face front"></div>
+                    <div class="face back"></div>
+                    <div class="face right"></div>
+                    <div class="face left"></div>
+                    <div class="face top"></div>
+                    <div class="face bottom"></div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="box4">
+            <div class="scene">
+                <div class="cube">
+                    <div class="face front"></div>
+                    <div class="face back"></div>
+                    <div class="face right"></div>
+                    <div class="face left"></div>
+                    <div class="face top"></div>
+                    <div class="face bottom"></div>
+                </div>
+            </div>
+        </div>
+</div>
+        <div class="a2">
+            <div class="box5">
+                <div class="scene">
+                    <div class="cube">
+                        <div class="face front"></div>
+                        <div class="face back"></div>
+                        <div class="face right"></div>
+                        <div class="face left"></div>
+                        <div class="face top"></div>
+                        <div class="face bottom"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box6">
+                <div class="scene">
+                    <div class="cube">
+                        <div class="face front"></div>
+                        <div class="face back"></div>
+                        <div class="face right"></div>
+                        <div class="face left"></div>
+                        <div class="face top"></div>
+                        <div class="face bottom"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box7">
+                <div class="scene">
+                    <div class="cube">
+                        <div class="face front"></div>
+                        <div class="face back"></div>
+                        <div class="face right"></div>
+                        <div class="face left"></div>
+                        <div class="face top"></div>
+                        <div class="face bottom"></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="box8">
+                <div class="scene">
+                    <div class="cube">
+                        <div class="face front"></div>
+                        <div class="face back"></div>
+                        <div class="face right"></div>
+                        <div class="face left"></div>
+                        <div class="face top"></div>
+                        <div class="face bottom"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="portal"></div>
+</body>
+
+</html>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script type="text/javascript" src="script.js"></script>
